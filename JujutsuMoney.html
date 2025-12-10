@@ -1,0 +1,1809 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cursed Finance Tracker - Jujutsu Kaisen Movie 0</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <style>
+        :root {
+            /* Jujutsu Kaisen Color Palette */
+            --jjk-purple: #7b2cbf;
+            --jjk-purple-dark: #5a189a;
+            --jjk-purple-light: #9d4edd;
+            --jjk-red: #e63946;
+            --jjk-red-dark: #d90429;
+            --jjk-blue: #4361ee;
+            --jjk-blue-dark: #3a0ca3;
+            --jjk-black: #0a0a0a;
+            --jjk-gray-dark: #1a1a1a;
+            --jjk-gray: #2d2d2d;
+            --jjk-gray-light: #4a4a4a;
+            --jjk-white: #f8f9fa;
+            --jjk-gold: #ffd700;
+            --jjk-cursed: #00ff88;
+            
+            /* Aplikasi warna */
+            --primary: var(--jjk-purple);
+            --primary-dark: var(--jjk-purple-dark);
+            --primary-light: var(--jjk-purple-light);
+            --secondary: var(--jjk-red);
+            --secondary-dark: var(--jjk-red-dark);
+            --accent: var(--jjk-blue);
+            --accent-dark: var(--jjk-blue-dark);
+            --income: var(--jjk-cursed);
+            --income-light: #4dffb8;
+            --expense: var(--jjk-red);
+            --expense-light: #ff6b6b;
+            --background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #2d2d2d 100%);
+            --card: var(--jjk-gray-dark);
+            --card-light: var(--jjk-gray);
+            --text: var(--jjk-white);
+            --text-light: #b0b0b0;
+            --border: var(--jjk-gray-light);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            --radius: 12px;
+            --transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Arial', sans-serif;
+        }
+
+        body {
+            background: var(--background);
+            min-height: 100vh;
+            padding: 20px;
+            color: var(--text);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(123, 44, 191, 0.15) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(230, 57, 70, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 50% 50%, rgba(0, 255, 136, 0.05) 0%, transparent 30%),
+                url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%237b2cbf' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            border: 2px solid var(--jjk-purple);
+            position: relative;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--jjk-black) 0%, var(--jjk-purple-dark) 100%);
+            color: var(--text);
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 3px solid var(--jjk-red);
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23e63946' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.1;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            position: relative;
+            text-shadow: 0 0 10px rgba(123, 44, 191, 0.7);
+        }
+
+        .header h1 .jjk-logo {
+            color: var(--jjk-red);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+            font-weight: 500;
+            color: var(--text-light);
+        }
+
+        .jjk-characters {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .character {
+            position: absolute;
+            font-size: 2.5rem;
+            animation: float 6s ease-in-out infinite;
+            filter: drop-shadow(0 0 5px rgba(0, 255, 136, 0.5));
+        }
+
+        .character:nth-child(1) { top: 20px; left: 5%; animation-delay: 0s; }
+        .character:nth-child(2) { top: 60px; right: 10%; animation-delay: 1s; }
+        .character:nth-child(3) { bottom: 40px; left: 15%; animation-delay: 2s; }
+        .character:nth-child(4) { bottom: 20px; right: 5%; animation-delay: 3s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        .balance-card {
+            background: rgba(26, 26, 26, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            padding: 25px 35px;
+            margin-top: 30px;
+            display: inline-block;
+            border: 3px solid var(--jjk-purple);
+            box-shadow: 
+                0 10px 20px rgba(0, 0, 0, 0.5),
+                0 0 30px rgba(123, 44, 191, 0.3);
+            position: relative;
+            transition: var(--transition);
+            z-index: 2;
+        }
+
+        .balance-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 
+                0 15px 30px rgba(0, 0, 0, 0.7),
+                0 0 40px rgba(123, 44, 191, 0.5);
+        }
+
+        .balance-card h3 {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--jjk-cursed);
+        }
+
+        .balance-amount {
+            font-size: 3.2rem;
+            font-weight: 800;
+            color: var(--jjk-white);
+            text-shadow: 0 0 10px rgba(123, 44, 191, 0.8);
+            position: relative;
+            display: inline-block;
+        }
+
+        .balance-amount::after {
+            content: '✦';
+            position: absolute;
+            top: -10px;
+            right: -25px;
+            font-size: 1.5rem;
+            color: var(--jjk-gold);
+            animation: sparkle 2s infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0.7; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            padding: 40px;
+            background: var(--jjk-black);
+        }
+
+        @media (max-width: 900px) {
+            .main-content {
+                grid-template-columns: 1fr;
+                gap: 25px;
+                padding: 25px;
+            }
+            
+            .header h1 {
+                font-size: 2.5rem;
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .balance-amount {
+                font-size: 2.5rem;
+            }
+        }
+
+        .section {
+            background: var(--card-light);
+            border-radius: var(--radius);
+            padding: 30px;
+            border: 2px solid var(--border);
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, 
+                var(--jjk-purple) 0%, 
+                var(--jjk-red) 50%, 
+                var(--jjk-cursed) 100%);
+            border-radius: var(--radius) var(--radius) 0 0;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            color: var(--jjk-cursed);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--border);
+            position: relative;
+            text-shadow: 0 0 5px rgba(0, 255, 136, 0.3);
+        }
+
+        .section-title i {
+            color: var(--jjk-purple-light);
+            animation: wiggle 2s infinite;
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(10deg); }
+            75% { transform: rotate(-10deg); }
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 12px;
+            font-weight: 600;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.1rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 18px 22px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 1.05rem;
+            transition: var(--transition);
+            background: var(--card);
+            color: var(--text);
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--jjk-purple);
+            box-shadow: 
+                0 0 0 4px rgba(123, 44, 191, 0.2),
+                inset 0 2px 5px rgba(0,0,0,0.3);
+            transform: translateY(-2px);
+        }
+
+        .date-input-wrapper {
+            position: relative;
+        }
+
+        .date-input-wrapper i {
+            position: absolute;
+            right: 22px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--jjk-purple);
+            font-size: 1.3rem;
+            pointer-events: none;
+        }
+
+        .type-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 12px;
+        }
+
+        .type-btn {
+            flex: 1;
+            padding: 18px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            background: var(--card);
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            color: var(--text);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .type-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .type-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, transparent 30%, rgba(255,255,255,0.1) 100%);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .type-btn:hover::before {
+            opacity: 1;
+        }
+
+        .type-btn.active {
+            border-color: transparent;
+            color: white;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            transform: translateY(-2px);
+        }
+
+        .type-btn.income.active {
+            background: linear-gradient(135deg, var(--income), var(--income-light));
+        }
+
+        .type-btn.expense.active {
+            background: linear-gradient(135deg, var(--expense), var(--expense-light));
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 22px;
+            background: linear-gradient(135deg, var(--jjk-purple), var(--jjk-purple-dark));
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 10px;
+            letter-spacing: 1px;
+            text-shadow: 1px 1px 0 rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+            border: 2px solid var(--jjk-purple-light);
+        }
+
+        .btn-submit::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .btn-submit:hover::before {
+            left: 100%;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(123, 44, 191, 0.4);
+            background: linear-gradient(135deg, var(--jjk-purple-dark), var(--jjk-purple));
+        }
+
+        .transactions-list {
+            max-height: 500px;
+            overflow-y: auto;
+            padding-right: 10px;
+            margin-top: 20px;
+        }
+
+        .transactions-list::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        .transactions-list::-webkit-scrollbar-track {
+            background: var(--card);
+            border-radius: 10px;
+        }
+
+        .transactions-list::-webkit-scrollbar-thumb {
+            background: var(--jjk-purple);
+            border-radius: 10px;
+            border: 3px solid var(--card);
+        }
+
+        .transactions-list::-webkit-scrollbar-thumb:hover {
+            background: var(--jjk-purple-light);
+        }
+
+        .transaction-item {
+            background: var(--card);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 6px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: var(--transition);
+            animation: slideIn 0.3s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .transaction-item::before {
+            content: '✧';
+            position: absolute;
+            right: -10px;
+            top: -10px;
+            font-size: 3rem;
+            opacity: 0.1;
+            color: var(--jjk-purple);
+        }
+
+        .transaction-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 25px rgba(123, 44, 191, 0.3);
+        }
+
+        .transaction-item.income {
+            border-left-color: var(--income);
+        }
+
+        .transaction-item.expense {
+            border-left-color: var(--expense);
+        }
+
+        .transaction-info {
+            flex: 1;
+        }
+
+        .transaction-date {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .transaction-desc {
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--text);
+        }
+
+        .transaction-amount {
+            font-weight: 800;
+            font-size: 1.4rem;
+            padding: 10px 18px;
+            border-radius: 6px;
+            background: rgba(0, 0, 0, 0.3);
+            position: relative;
+            border: 2px solid transparent;
+        }
+
+        .transaction-amount.income {
+            color: var(--income);
+            background: rgba(0, 255, 136, 0.1);
+            border-color: rgba(0, 255, 136, 0.2);
+        }
+
+        .transaction-amount.expense {
+            color: var(--expense);
+            background: rgba(230, 57, 70, 0.1);
+            border-color: rgba(230, 57, 70, 0.2);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .stat-card {
+            background: var(--card);
+            padding: 25px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 2px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border: 2px solid var(--border);
+            border-radius: 6px;
+            pointer-events: none;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+        }
+
+        .stat-card.income {
+            border-color: var(--income);
+        }
+
+        .stat-card.expense {
+            border-color: var(--expense);
+        }
+
+        .stat-card h4 {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin: 15px 0;
+        }
+
+        .stat-card.income .stat-value {
+            color: var(--income);
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.3);
+        }
+
+        .stat-card.expense .stat-value {
+            color: var(--expense);
+            text-shadow: 0 0 10px rgba(230, 57, 70, 0.3);
+        }
+
+        .export-section {
+            margin-top: 35px;
+            padding-top: 25px;
+            border-top: 2px solid var(--border);
+        }
+
+        .export-buttons {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .export-buttons {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .export-buttons {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .export-btn {
+            padding: 18px;
+            border: 2px solid var(--jjk-purple);
+            background: var(--card);
+            color: var(--jjk-purple-light);
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            transition: var(--transition);
+            font-size: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .export-btn:hover {
+            background: linear-gradient(135deg, var(--jjk-purple), var(--jjk-purple-dark));
+            color: white;
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(123, 44, 191, 0.3);
+            border-color: transparent;
+        }
+
+        .info-panel {
+            background: var(--card);
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.95rem;
+            border: 2px solid var(--border);
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.3);
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text-light);
+        }
+
+        .info-value {
+            font-weight: 800;
+            color: var(--jjk-cursed);
+            font-size: 1.2rem;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-light);
+        }
+
+        .empty-state i {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            color: var(--jjk-purple);
+            animation: pulse 2s infinite;
+        }
+
+        .empty-state h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--jjk-cursed);
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.3);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(5px);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            animation: fadeIn 0.3s;
+        }
+
+        .modal-content {
+            background: var(--card-light);
+            padding: 40px;
+            border-radius: 12px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.8);
+            border: 3px solid var(--jjk-purple);
+            animation: modalBounce 0.4s ease-out;
+            position: relative;
+        }
+
+        @keyframes modalBounce {
+            0% { transform: scale(0.8); opacity: 0; }
+            70% { transform: scale(1.05); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-content::before {
+            content: '✧ ✧ ✧';
+            position: absolute;
+            top: -15px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 1.5rem;
+            color: var(--jjk-cursed);
+            letter-spacing: 10px;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .modal-btn {
+            flex: 1;
+            padding: 18px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transition: var(--transition);
+            font-size: 1.1rem;
+        }
+
+        .modal-btn.primary {
+            background: linear-gradient(135deg, var(--jjk-purple), var(--jjk-purple-dark));
+            color: white;
+        }
+
+        .modal-btn.secondary {
+            background: linear-gradient(135deg, var(--jjk-gray), var(--jjk-gray-light));
+            color: white;
+        }
+
+        .modal-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, var(--income), var(--income-light));
+            color: var(--jjk-black);
+            padding: 22px 28px;
+            border-radius: 8px;
+            box-shadow: 0 20px 40px rgba(0, 255, 136, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            z-index: 1001;
+            animation: slideUp 0.3s ease-out;
+            transform: translateY(100px);
+            opacity: 0;
+            border: 2px solid var(--income);
+            max-width: 400px;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        @keyframes slideUp {
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .flatpickr-calendar {
+            font-family: 'Segoe UI', sans-serif;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
+            border: 3px solid var(--jjk-purple);
+            background: var(--card-light);
+            color: var(--text);
+        }
+
+        .flatpickr-day.selected {
+            background: var(--jjk-purple);
+            border-color: var(--jjk-purple);
+        }
+
+        .flatpickr-day.today {
+            border-color: var(--jjk-cursed);
+        }
+
+        .flatpickr-day:hover {
+            background: var(--jjk-purple-light);
+            border-color: var(--jjk-purple-light);
+        }
+
+        .month-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            padding: 15px;
+            border-radius: 8px;
+            background: var(--card);
+            border: 2px solid var(--border);
+        }
+
+        .month-nav button {
+            background: var(--jjk-purple);
+            border: none;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            padding: 12px 20px;
+            border-radius: 50%;
+            transition: var(--transition);
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(123, 44, 191, 0.3);
+        }
+
+        .month-nav button:hover {
+            background: var(--jjk-purple-dark);
+            transform: scale(1.1) rotate(10deg);
+        }
+
+        .current-month {
+            font-weight: 800;
+            font-size: 1.4rem;
+            color: var(--jjk-cursed);
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.3);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .action-btn {
+            padding: 14px 24px;
+            border: 2px solid var(--border);
+            background: var(--card);
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            transition: var(--transition);
+            color: var(--text);
+        }
+
+        .action-btn:hover {
+            background: var(--jjk-purple);
+            border-color: var(--jjk-purple);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .action-btn.delete {
+            color: var(--expense);
+            border-color: var(--expense);
+        }
+
+        .action-btn.delete:hover {
+            background: var(--expense);
+            border-color: var(--expense);
+            color: white;
+        }
+
+        .cursed-energy {
+            position: absolute;
+            font-size: 2rem;
+            z-index: 1;
+            pointer-events: none;
+            animation: floatSticker 8s ease-in-out infinite;
+            filter: drop-shadow(0 0 5px currentColor);
+        }
+
+        .energy1 { top: 10%; left: 5%; animation-delay: 0s; color: var(--jjk-purple); }
+        .energy2 { top: 20%; right: 10%; animation-delay: 1s; color: var(--jjk-red); }
+        .energy3 { bottom: 15%; left: 8%; animation-delay: 2s; color: var(--jjk-cursed); }
+        .energy4 { bottom: 5%; right: 5%; animation-delay: 3s; color: var(--jjk-blue); }
+
+        @keyframes floatSticker {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-20px) rotate(10deg); }
+            75% { transform: translateY(10px) rotate(-10deg); }
+        }
+
+        .jjk-footer {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, var(--jjk-black), var(--jjk-gray-dark));
+            color: var(--text-light);
+            font-weight: 600;
+            border-top: 2px solid var(--jjk-purple);
+        }
+
+        .jjk-footer span {
+            color: var(--jjk-cursed);
+            font-weight: 800;
+        }
+
+        .domain-expansion {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(123, 44, 191, 0.2) 0%, rgba(10, 10, 10, 0.9) 70%);
+            z-index: -2;
+            opacity: 0.5;
+        }
+
+        .cursed-speech {
+            position: relative;
+            padding-left: 20px;
+            border-left: 3px solid var(--jjk-red);
+            margin: 10px 0;
+            font-style: italic;
+            color: var(--text-light);
+        }
+
+        .cursed-speech::before {
+            content: '"';
+            position: absolute;
+            left: 5px;
+            top: -5px;
+            font-size: 1.5rem;
+            color: var(--jjk-red);
+        }
+    </style>
+</head>
+<body>
+    <div class="domain-expansion"></div>
+    
+    <!-- Cursed Energy Elements -->
+    <div class="cursed-energy energy1">✸</div>
+    <div class="cursed-energy energy2">⚡</div>
+    <div class="cursed-energy energy3">✦</div>
+    <div class="cursed-energy energy4">❖</div>
+
+    <div class="container">
+        <div class="header">
+            <div class="jjk-characters">
+                <div class="character">👁️</div>
+                <div class="character">🐼</div>
+                <div class="character">⚔️</div>
+                <div class="character">👹</div>
+            </div>
+            
+            <h1>
+                <span class="jjk-logo">呪</span>
+                <span>Cursed Finance Tracker</span>
+                <span class="jjk-logo">術</span>
+            </h1>
+            <p>Kelola keuanganmu dengan energi terkutuk! Movie 0 Edition • 呪術廻戦</p>
+            
+            <div class="cursed-speech">
+                Aku akan mengumpulkan semua uang ini, untuk Rika...
+            </div>
+            
+            <div class="balance-card">
+                <h3><i class="fas fa-fire"></i> CURSED ENERGY BALANCE</h3>
+                <div class="balance-amount" id="balance">Rp 0</div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="left-section">
+                <div class="section">
+                    <h2 class="section-title">
+                        <i class="fas fa-skull-crossbones"></i>
+                        <span>Tambah Transaksi Terkutuk</span>
+                    </h2>
+                    
+                    <div class="month-nav">
+                        <button id="prevMonth"><i class="fas fa-chevron-left"></i></button>
+                        <div class="current-month" id="currentMonth">Desember 2024</div>
+                        <button id="nextMonth"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="date">
+                            <i class="far fa-calendar"></i>
+                            <span>Tanggal Transaksi</span>
+                        </label>
+                        <div class="date-input-wrapper">
+                            <input type="text" id="date" class="form-control" placeholder="Pilih tanggal... Domain Expansion!">
+                            <i class="far fa-calendar-alt"></i>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">
+                            <i class="fas fa-scroll"></i>
+                            <span>Keterangan Transaksi</span>
+                        </label>
+                        <input type="text" id="description" class="form-control" 
+                               placeholder="Contoh: Exorcise curse, Buy cursed tool, Jujutsu supplies...">
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            <i class="fas fa-exchange-alt"></i>
+                            <span>Jenis Transaksi</span>
+                        </label>
+                        <div class="type-buttons">
+                            <button class="type-btn income" data-type="income">
+                                <i class="fas fa-arrow-down"></i>
+                                <span>Cursed Income 呪</span>
+                            </button>
+                            <button class="type-btn expense" data-type="expense">
+                                <i class="fas fa-arrow-up"></i>
+                                <span>Cursed Expense 術</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="amount">
+                            <i class="fas fa-coins"></i>
+                            <span>Jumlah Cursed Energy (Rupiah)</span>
+                        </label>
+                        <input type="number" id="amount" class="form-control" 
+                               placeholder="Masukkan jumlah cursed energy...">
+                    </div>
+
+                    <button class="btn-submit" id="addTransaction">
+                        <i class="fas fa-hand-sparkles"></i>
+                        <span>Simpan dengan Cursed Energy! ✸</span>
+                    </button>
+                    
+                    <div class="info-panel">
+                        <div class="info-item">
+                            <i class="fas fa-database"></i>
+                            <span>Total Transaksi:</span>
+                            <span class="info-value" id="transactionCount">0</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-skull"></i>
+                            <span>Cursed Level:</span>
+                            <span class="info-value">SPECIAL GRADE ✦</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="export-section">
+                    <h3 class="section-title">
+                        <i class="fas fa-download"></i>
+                        <span>Ekspor & Backup Data Terkutuk</span>
+                    </h3>
+                    <div class="export-buttons">
+                        <button class="export-btn" id="generateSample">
+                            <i class="fas fa-ghost"></i>
+                            <span>Contoh Data Terkutuk 👻</span>
+                        </button>
+                        <button class="export-btn" id="exportCSV">
+                            <i class="fas fa-file-csv"></i>
+                            <span>Download CSV 📜</span>
+                        </button>
+                        <button class="export-btn" id="exportGoogleSheets">
+                            <i class="fab fa-google"></i>
+                            <span>Jujutsu Sheets ✦</span>
+                        </button>
+                        <button class="export-btn" id="clearData">
+                            <i class="fas fa-trash-alt"></i>
+                            <span>Exorcise All Data ⚔️</span>
+                        </button>
+                        <button class="export-btn" id="printReport">
+                            <i class="fas fa-print"></i>
+                            <span>Cursed Report 🖨️</span>
+                        </button>
+                        <button class="export-btn" id="backupData">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <span>Backup ke Cursed Cloud ☁️</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="right-section">
+                <div class="section">
+                    <h2 class="section-title">
+                        <i class="fas fa-history"></i>
+                        <span>Riwayat Transaksi Terkutuk</span>
+                    </h2>
+                    
+                    <div class="stats">
+                        <div class="stat-card income">
+                            <h4><i class="fas fa-arrow-down"></i> TOTAL CURSED INCOME</h4>
+                            <div class="stat-value" id="totalIncome">Rp 0</div>
+                            <div style="font-size: 0.9rem; color: var(--text-light);">
+                                <i class="fas fa-chart-line"></i> This month's cursed energy
+                            </div>
+                        </div>
+                        <div class="stat-card expense">
+                            <h4><i class="fas fa-arrow-up"></i> TOTAL CURSED EXPENSE</h4>
+                            <div class="stat-value" id="totalExpense">Rp 0</div>
+                            <div style="font-size: 0.9rem; color: var(--text-light);">
+                                <i class="fas fa-chart-line"></i> This month's exorcisms
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="transactions-list" id="transactionsList">
+                        <div class="empty-state">
+                            <i class="fas fa-ghost"></i>
+                            <h3>Belum Ada Transaksi Terkutuk</h3>
+                            <p>Mulai tambahkan transaksi cursed energy pertama! ✸</p>
+                            <p style="margin-top: 15px; font-size: 0.9rem;">
+                                <i class="fas fa-lightbulb"></i>
+                                Klik "Contoh Data Terkutuk" untuk melihat demo
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="jjk-footer">
+            Made with <i class="fas fa-skull" style="color: var(--jjk-cursed);"></i> by Jujutsu Tech • 
+            Keep your finances cursed and balanced! <span>呪術廻戦 ✦</span>
+        </div>
+    </div>
+
+    <!-- Modal Google Sheets -->
+    <div class="modal" id="googleSheetsModal">
+        <div class="modal-content">
+            <h2 style="margin-bottom: 25px; color: var(--jjk-cursed);">
+                <i class="fab fa-google"></i>
+                Ekspor ke Jujutsu Sheets
+            </h2>
+            <div class="form-group">
+                <label>ID Spreadsheet:</label>
+                <input type="text" id="spreadsheetId" class="form-control" 
+                       placeholder="https://docs.google.com/spreadsheets/d/SPREADSHEET_ID/edit">
+                <div style="font-size: 0.85rem; color: var(--text-light); margin-top: 10px;">
+                    <i class="fas fa-info-circle"></i>
+                    Kosongkan untuk membuat spreadsheet baru dengan cursed energy
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Nama Worksheet:</label>
+                <input type="text" id="sheetName" class="form-control" 
+                       value="Cursed Finance" placeholder="Nama worksheet terkutuk">
+            </div>
+            <div class="modal-buttons">
+                <button class="modal-btn primary" id="exportToSheets">
+                    <i class="fas fa-upload"></i>
+                    Ekspor dengan Cursed Energy! ✸
+                </button>
+                <button class="modal-btn secondary" onclick="closeModal()">
+                    <i class="fas fa-times"></i>
+                    Batal ⚔️
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Hapus Data -->
+    <div class="modal" id="clearDataModal">
+        <div class="modal-content">
+            <h2 style="margin-bottom: 25px; color: var(--expense);">
+                <i class="fas fa-exclamation-triangle"></i>
+                Exorcise Semua Data
+            </h2>
+            <p style="margin-bottom: 30px; line-height: 1.6; font-size: 1.05rem;">
+                Apakah kamu yakin ingin menghapus semua data transaksi terkutuk?<br>
+                <strong style="color: var(--expense);">Aksi ini seperti Domain Expansion - tidak bisa dibatalkan! ⚔️</strong>
+            </p>
+            <div class="modal-buttons">
+                <button class="modal-btn secondary" onclick="closeModal()">
+                    <i class="fas fa-times"></i>
+                    Batal
+                </button>
+                <button class="modal-btn primary" id="confirmClear" style="background: linear-gradient(135deg, var(--expense), var(--expense-light));">
+                    <i class="fas fa-trash-alt"></i>
+                    Ya, Exorcise Semua!
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifikasi -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <div>
+            <div id="toastTitle" style="font-size: 1.1rem;">Success! ✦</div>
+            <div id="toastMessage" style="font-size: 0.9rem; opacity: 0.9;"></div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/id.js"></script>
+    <script>
+        // ===================== INISIALISASI =====================
+        const datePicker = flatpickr("#date", {
+            locale: "id",
+            dateFormat: "d/m/Y",
+            defaultDate: "today",
+            maxDate: "today"
+        });
+
+        let transactions = JSON.parse(localStorage.getItem('cursed_transactions')) || [];
+        let selectedType = 'income';
+        let currentMonth = new Date().getMonth();
+        let currentYear = new Date().getFullYear();
+
+        // ===================== FUNGSI UTILITAS =====================
+        function formatRupiah(amount) {
+            return 'Rp ' + amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+        }
+
+        function showToast(title, message, type = 'success') {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastTitle').textContent = title;
+            document.getElementById('toastMessage').textContent = message;
+            
+            if (type === 'error') {
+                toast.style.background = 'linear-gradient(135deg, var(--expense), var(--expense-light))';
+            } else if (type === 'info') {
+                toast.style.background = 'linear-gradient(135deg, var(--jjk-blue), #4361ee)';
+            } else {
+                toast.style.background = 'linear-gradient(135deg, var(--income), var(--income-light))';
+            }
+            
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+            
+            // Cursed sound effect
+            if (type === 'success') {
+                playCursedSound();
+            }
+        }
+
+        function playCursedSound() {
+            // Simulasi efek suara cursed energy
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.frequency.setValueAtTime(440, audioContext.currentTime);
+            oscillator.frequency.exponentialRampToValueAtTime(880, audioContext.currentTime + 0.1);
+            
+            gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.1);
+            
+            oscillator.start();
+            oscillator.stop(audioContext.currentTime + 0.1);
+        }
+
+        function updateCurrentMonth() {
+            const monthNames = [
+                'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+                'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+            ];
+            document.getElementById('currentMonth').textContent = 
+                `${monthNames[currentMonth]} ${currentYear}`;
+        }
+
+        // ===================== MANAJEMEN DATA =====================
+        function updateBalance() {
+            let totalIncome = 0;
+            let totalExpense = 0;
+            const currentMonthTrans = transactions.filter(t => {
+                const [day, month, year] = t.date.split('/');
+                return parseInt(month) === currentMonth + 1 && parseInt(year) === currentYear;
+            });
+
+            currentMonthTrans.forEach(transaction => {
+                if (transaction.type === 'income') {
+                    totalIncome += transaction.amount;
+                } else {
+                    totalExpense += transaction.amount;
+                }
+            });
+
+            const balance = totalIncome - totalExpense;
+            document.getElementById('balance').textContent = formatRupiah(balance);
+            document.getElementById('totalIncome').textContent = formatRupiah(totalIncome);
+            document.getElementById('totalExpense').textContent = formatRupiah(totalExpense);
+            document.getElementById('transactionCount').textContent = transactions.length;
+            
+            // Update cursed energy visual
+            updateCursedEnergyVisual(balance);
+        }
+
+        function updateCursedEnergyVisual(balance) {
+            const energyElements = document.querySelectorAll('.cursed-energy');
+            const intensity = Math.min(Math.abs(balance) / 1000000, 1);
+            
+            energyElements.forEach(el => {
+                const randomGlow = 5 + intensity * 15;
+                el.style.filter = `drop-shadow(0 0 ${randomGlow}px currentColor)`;
+                el.style.animationDuration = `${3 - intensity * 2}s`;
+            });
+        }
+
+        function displayTransactions() {
+            const transactionsList = document.getElementById('transactionsList');
+            
+            if (transactions.length === 0) {
+                transactionsList.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-ghost"></i>
+                        <h3>Belum Ada Transaksi Terkutuk</h3>
+                        <p>Mulai tambahkan transaksi cursed energy pertama! ✸</p>
+                        <p style="margin-top: 15px; font-size: 0.9rem;">
+                            <i class="fas fa-lightbulb"></i>
+                            Klik "Contoh Data Terkutuk" untuk melihat demo
+                        </p>
+                    </div>
+                `;
+                return;
+            }
+
+            const currentMonthTrans = transactions.filter(t => {
+                const [day, month, year] = t.date.split('/');
+                return parseInt(month) === currentMonth + 1 && parseInt(year) === currentYear;
+            });
+
+            if (currentMonthTrans.length === 0) {
+                transactionsList.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-calendar-times"></i>
+                        <h3>Tidak Ada Transaksi Bulan Ini</h3>
+                        <p>Tidak ada cursed energy di ${document.getElementById('currentMonth').textContent} ✸</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const sortedTransactions = [...currentMonthTrans].sort((a, b) => 
+                new Date(b.date.split('/').reverse().join('-')) - new Date(a.date.split('/').reverse().join('-'))
+            );
+
+            transactionsList.innerHTML = sortedTransactions.map(transaction => `
+                <div class="transaction-item ${transaction.type}" data-id="${transaction.id}">
+                    <div class="transaction-info">
+                        <div class="transaction-date">
+                            <i class="far fa-calendar"></i> ${transaction.date}
+                        </div>
+                        <div class="transaction-desc">${transaction.description}</div>
+                    </div>
+                    <div class="transaction-amount ${transaction.type}">
+                        ${transaction.type === 'income' ? '呪 +' : '術 -'} ${formatRupiah(transaction.amount)}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ===================== EVENT LISTENERS =====================
+        // Tipe transaksi
+        document.querySelectorAll('.type-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.type-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                selectedType = this.dataset.type;
+                
+                // Cursed animation
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 150);
+            });
+        });
+
+        // Tambah transaksi
+        document.getElementById('addTransaction').addEventListener('click', function() {
+            const date = document.getElementById('date').value;
+            const description = document.getElementById('description').value.trim();
+            const amount = parseInt(document.getElementById('amount').value);
+
+            if (!date || !description || !amount || amount <= 0) {
+                showToast('Cursed Error!', 'Harap isi semua field dengan cursed energy! ⚔️', 'error');
+                return;
+            }
+
+            const transaction = {
+                id: Date.now(),
+                date,
+                description,
+                type: selectedType,
+                amount
+            };
+
+            transactions.push(transaction);
+            localStorage.setItem('cursed_transactions', JSON.stringify(transactions));
+
+            // Reset form
+            document.getElementById('description').value = '';
+            document.getElementById('amount').value = '';
+            document.getElementById('description').focus();
+
+            updateBalance();
+            displayTransactions();
+            showToast('Domain Expansion!', 'Transaksi terkutuk berhasil disimpan! ✦');
+
+            // Animasi tombol
+            this.innerHTML = '<i class="fas fa-skull"></i> Cursed Energy Stored! ✸';
+            this.style.background = 'linear-gradient(135deg, var(--income), var(--income-light))';
+            setTimeout(() => {
+                this.innerHTML = '<i class="fas fa-hand-sparkles"></i> Simpan dengan Cursed Energy! ✸';
+                this.style.background = 'linear-gradient(135deg, var(--jjk-purple), var(--jjk-purple-dark))';
+            }, 1500);
+        });
+
+        // Contoh data terkutuk
+        document.getElementById('generateSample').addEventListener('click', function() {
+            const sampleData = [
+                { id: Date.now() + 1, date: "01/12/2024", description: "Exorcise Grade 3 Curse ⚔️", type: "income", amount: 5000000 },
+                { id: Date.now() + 2, date: "02/12/2024", description: "Jujutsu Tech Monthly Stipend 🏫", type: "income", amount: 3000000 },
+                { id: Date.now() + 3, date: "03/12/2024", description: "Buy Cursed Tool - Playful Cloud ☁️", type: "expense", amount: 7500000 },
+                { id: Date.now() + 4, date: "04/12/2024", description: "Healing with Reverse Cursed Technique ✦", type: "expense", amount: 2500000 },
+                { id: Date.now() + 5, date: "05/12/2024", description: "Exorcise Special Grade Curse 👹", type: "income", amount: 15000000 },
+                { id: Date.now() + 6, date: "06/12/2024", description: "Cursed Energy Training Supplies 📚", type: "expense", amount: 1200000 },
+                { id: Date.now() + 7, date: "07/12/2024", description: "Tokyo Jujutsu High Fees 🏯", type: "expense", amount: 2000000 },
+                { id: Date.now() + 8, date: "08/12/2024", description: "Cursed Spirit Bounty Reward 💰", type: "income", amount: 8000000 }
+            ];
+            
+            // Tambah ke data existing
+            const existingData = JSON.parse(localStorage.getItem('cursed_transactions')) || [];
+            const allData = [...existingData, ...sampleData];
+            
+            // Filter duplikat
+            const uniqueMap = new Map();
+            allData.forEach(item => {
+                const key = `${item.date}-${item.description}-${item.amount}`;
+                uniqueMap.set(key, item);
+            });
+            
+            transactions = Array.from(uniqueMap.values());
+            localStorage.setItem('cursed_transactions', JSON.stringify(transactions));
+            
+            updateBalance();
+            displayTransactions();
+            
+            this.innerHTML = '<i class="fas fa-check"></i> Cursed Data Added! ✸';
+            this.style.background = 'linear-gradient(135deg, var(--income), var(--income-light))';
+            this.style.color = 'var(--jjk-black)';
+            setTimeout(() => {
+                this.innerHTML = '<i class="fas fa-ghost"></i> Contoh Data Terkutuk 👻';
+                this.style.background = 'var(--card)';
+                this.style.color = 'var(--jjk-purple-light)';
+            }, 2000);
+            
+            showToast('Cursed Sample Data', '8 transaksi terkutuk telah ditambahkan! ✦');
+        });
+
+        // Export CSV
+        document.getElementById('exportCSV').addEventListener('click', function() {
+            if (transactions.length === 0) {
+                showToast('Cursed Error!', 'Tidak ada data terkutuk untuk diekspor ⚔️', 'error');
+                return;
+            }
+
+            let csv = 'TANGGAL,KETERANGAN,JENIS,NOMINAL,TANDA\n';
+            const sorted = [...transactions].sort((a, b) => 
+                new Date(b.date.split('/').reverse().join('-')) - new Date(a.date.split('/').reverse().join('-'))
+            );
+            
+            sorted.forEach(trans => {
+                const tanda = trans.type === 'income' ? '呪 +' : '術 -';
+                csv += `${trans.date},"${trans.description}",${trans.type.toUpperCase()},${trans.amount},${tanda}\n`;
+            });
+
+            const totalIncome = sorted.filter(t => t.type === 'income').reduce((sum, t) => sum + t.amount, 0);
+            const totalExpense = sorted.filter(t => t.type === 'expense').reduce((sum, t) => sum + t.amount, 0);
+            const balance = totalIncome - totalExpense;
+            
+            csv += `\n\nCURSED FINANCE REPORT ✦\n`;
+            csv += `Total Cursed Income,${totalIncome}\n`;
+            csv += `Total Cursed Expense,${totalExpense}\n`;
+            csv += `CURSED ENERGY BALANCE,${balance}\n`;
+            csv += `Jumlah Transaksi Terkutuk,${sorted.length}\n`;
+            csv += `Tanggal Ekspor,${new Date().toLocaleDateString('id-ID')}\n`;
+            csv += `Jujutsu Sorcerer,Cursed Finance Tracker 呪術廻戦`;
+
+            const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8;' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            
+            const today = new Date();
+            const dateStr = `${today.getDate()}-${today.getMonth() + 1}-${today.getFullYear()}`;
+            
+            a.href = url;
+            a.download = `Cursed-Finance-${dateStr}.csv`;
+            a.style.display = 'none';
+            
+            document.body.appendChild(a);
+            a.click();
+            
+            setTimeout(() => {
+                document.body.removeChild(a);
+                window.URL.revokeObjectURL(url);
+                
+                this.innerHTML = '<i class="fas fa-check"></i> Cursed CSV Downloaded! ✦';
+                this.style.background = 'linear-gradient(135deg, var(--income), var(--income-light))';
+                this.style.color = 'var(--jjk-black)';
+                setTimeout(() => {
+                    this.innerHTML = '<i class="fas fa-file-csv"></i> Download CSV 📜';
+                    this.style.background = 'var(--card)';
+                    this.style.color = 'var(--jjk-purple-light)';
+                }, 2000);
+                
+                showToast('Cursed Export!', 'File CSV terkutuk telah didownload! ✸');
+            }, 100);
+        });
+
+        // Modal Google Sheets
+        document.getElementById('exportGoogleSheets').addEventListener('click', () => {
+            document.getElementById('googleSheetsModal').style.display = 'flex';
+        });
+
+        document.getElementById('exportToSheets').addEventListener('click', function() {
+            if (transactions.length === 0) {
+                showToast('Cursed Error!', 'Tidak ada data terkutuk untuk diekspor ⚔️', 'error');
+                return;
+            }
+            
+            this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Channeling Cursed Energy... ✸';
+            
+            setTimeout(() => {
+                const sheetUrl = "https://docs.google.com/spreadsheets/d/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms/copy";
+                const newTab = window.open(sheetUrl, '_blank');
+                
+                if (newTab) {
+                    newTab.focus();
+                    showToast('Domain Transfer', 'Buka template Jujutsu Sheets, lalu import cursed data kamu! ✦');
+                }
+                
+                this.innerHTML = '<i class="fas fa-upload"></i> Ekspor dengan Cursed Energy! ✸';
+                closeModal();
+            }, 1500);
+        });
+
+        // Hapus data
+        document.getElementById('clearData').addEventListener('click', () => {
+            document.getElementById('clearDataModal').style.display = 'flex';
+        });
+
+        document.getElementById('confirmClear').addEventListener('click', () => {
+            localStorage.removeItem('cursed_transactions');
+            transactions = [];
+            updateBalance();
+            displayTransactions();
+            closeModal();
+            showToast('Data Exorcised!', 'Semua transaksi terkutuk telah dibersihkan! ⚔️', 'info');
+        });
+
+        // Print laporan
+        document.getElementById('printReport').addEventListener('click', function() {
+            if (transactions.length === 0) {
+                showToast('Cursed Error!', 'Tidak ada data terkutuk untuk dicetak ⚔️', 'error');
+                return;
+            }
+            
+            const printWindow = window.open('', '_blank');
+            const totalIncome = transactions.filter(t => t.type === 'income').reduce((sum, t) => sum + t.amount, 0);
+            const totalExpense = transactions.filter(t => t.type === 'expense').reduce((sum, t) => sum + t.amount, 0);
+            const balance = totalIncome - totalExpense;
+            
+            printWindow.document.write(`
+                <html>
+                <head>
+                    <title>Cursed Finance Report - ${new Date().toLocaleDateString('id-ID')}</title>
+                    <style>
+                        body { font-family: 'Segoe UI', sans-serif; padding: 30px; background: #0a0a0a; color: #f8f9fa; }
+                        h1 { color: #7b2cbf; text-align: center; text-shadow: 0 0 10px rgba(123, 44, 191, 0.5); border-bottom: 3px solid #e63946; padding-bottom: 10px; }
+                        table { width: 100%; border-collapse: collapse; margin: 20px 0; border-radius: 8px; overflow: hidden; border: 2px solid #2d2d2d; }
+                        th { background: #7b2cbf; color: white; padding: 15px; text-align: left; }
+                        td { padding: 12px; border-bottom: 2px solid #2d2d2d; }
+                        .income { color: #00ff88; font-weight: bold; }
+                        .expense { color: #e63946; font-weight: bold; }
+                        .summary { background: #1a1a1a; padding: 20px; margin-top: 20px; border-radius: 8px; border: 2px solid #7b2cbf; }
+                        @media print {
+                            body { background: white; color: black; }
+                            .summary { border-color: #7b2cbf; }
+                            th { background: #7b2cbf !important; -webkit-print-color-adjust: exact; }
+                        }
+                        .jujutsu-header { text-align: center; margin-bottom: 20px; }
+                        .jujutsu-header span { font-size: 2rem; color: #e63946; }
+                    </style>
+                </head>
+                <body>
+                    <div class="jujutsu-header">
+                        <span>呪</span>
+                        <h1>CURSED FINANCE REPORT</h1>
+                        <span>術</span>
+                    </div>
+                    <p style="text-align: center;">Tanggal cetak: ${new Date().toLocaleDateString('id-ID')} ${new Date().toLocaleTimeString('id-ID')}</p>
+                    
+                    <table>
+                        <tr>
+                            <th>Tanggal</th>
+                            <th>Keterangan</th>
+                            <th>Jenis</th>
+                            <th>Nominal</th>
+                        </tr>
+                        ${transactions.map(t => `
+                            <tr>
+                                <td>${t.date}</td>
+                                <td>${t.description}</td>
+                                <td>${t.type === 'income' ? 'Cursed Income 呪' : 'Cursed Expense 術'}</td>
+                                <td class="${t.type}">${formatRupiah(t.amount)}</td>
+                            </tr>
+                        `).join('')}
+                    </table>
+                    
+                    <div class="summary">
+                        <h3 style="color: #00ff88;">✦ Cursed Energy Summary ✦</h3>
+                        <p>Total Cursed Income: <strong>${formatRupiah(totalIncome)}</strong></p>
+                        <p>Total Cursed Expense: <strong>${formatRupiah(totalExpense)}</strong></p>
+                        <p>Cursed Energy Balance: <strong>${formatRupiah(balance)}</strong></p>
+                        <p>Jumlah Transaksi Terkutuk: <strong>${transactions.length}</strong></p>
+                    </div>
+                    
+                    <p style="margin-top: 30px; text-align: center; font-size: 0.9em; color: #7b2cbf;">
+                        Dicetak dari Cursed Finance Tracker • Jujutsu Kaisen Movie 0 Edition • 呪術廻戦 ✦
+                    </p>
+                </body>
+                </html>
+            `);
+            
+            printWindow.document.close();
+            setTimeout(() => printWindow.print(), 500);
+            
+            this.innerHTML = '<i class="fas fa-check"></i> Cursed Report Printed! ✦';
+            setTimeout(() => {
+                this.innerHTML = '<i class="fas fa-print"></i> Cursed Report 🖨️';
+            }, 2000);
+        });
+
+        // Backup data
+        document.getElementById('backupData').addEventListener('click', function() {
+            const dataStr = JSON.stringify(transactions, null, 2);
+            const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+            
+            const exportFileDefaultName = `cursed-finance-${new Date().toISOString().split('T')[0]}.json`;
+            
+            const linkElement = document.createElement('a');
+            linkElement.setAttribute('href', dataUri);
+            linkElement.setAttribute('download', exportFileDefaultName);
+            linkElement.click();
+            
+            showToast('Cursed Backup!', 'File backup terkutuk telah didownload! ☁️');
+        });
+
+        // Navigasi bulan
+        document.getElementById('prevMonth').addEventListener('click', () => {
+            currentMonth--;
+            if (currentMonth < 0) {
+                currentMonth = 11;
+                currentYear--;
+            }
+            updateCurrentMonth();
+            displayTransactions();
+        });
+
+        document.getElementById('nextMonth').addEventListener('click', () => {
+            currentMonth++;
+            if (currentMonth > 11) {
+                currentMonth = 0;
+                currentYear++;
+            }
+            updateCurrentMonth();
+            displayTransactions();
+        });
+
+        // Fungsi modal
+        function closeModal() {
+            document.querySelectorAll('.modal').forEach(modal => {
+                modal.style.display = 'none';
+            });
+        }
+
+        // Tutup modal saat klik di luar
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                closeModal();
+            }
+        }
+
+        // ===================== INISIALISASI AWAL =====================
+        document.querySelector('.type-btn.income').classList.add('active');
+        updateCurrentMonth();
+        updateBalance();
+        displayTransactions();
+        document.getElementById('description').focus();
+
+        // Cursed auto-save reminder
+        setInterval(() => {
+            if (transactions.length > 0) {
+                localStorage.setItem('cursed_transactions', JSON.stringify(transactions));
+                // Cursed energy visual
+                const energy = document.createElement('div');
+                energy.innerHTML = '✸';
+                energy.style.position = 'fixed';
+                energy.style.bottom = '20px';
+                energy.style.left = '20px';
+                energy.style.fontSize = '2rem';
+                energy.style.color = 'var(--jjk-cursed)';
+                energy.style.opacity = '0.7';
+                energy.style.zIndex = '9999';
+                energy.style.animation = 'float 1s ease-out';
+                energy.style.filter = 'drop-shadow(0 0 10px var(--jjk-cursed))';
+                document.body.appendChild(energy);
+                
+                setTimeout(() => {
+                    energy.remove();
+                }, 1000);
+            }
+        }, 30000); // Auto-save setiap 30 detik
+
+        console.log('Cursed Finance Tracker siap digunakan! 呪術廻戦');
+        console.log('Total transaksi terkutuk:', transactions.length);
+        
+        // Inisialisasi cursed energy visual
+        updateCursedEnergyVisual(0);
+    </script>
+</body>
+</html>
